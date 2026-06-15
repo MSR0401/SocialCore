@@ -1,15 +1,11 @@
 fastapi==0.136.3
 uvicorn==0.48.0
-
 pydantic==2.13.4
 pydantic-settings
 pydantic[email]
-
 sqlalchemy
-
 psycopg2-binary
-
 python-jose[cryptography]
 passlib[bcrypt]
-
 email-validator
+python-multipart
