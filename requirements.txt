@@ -16,3 +16,4 @@ sqlalchemy
 gunicorn
 email-validator
 psycopg2-binary
+pydantic-settings
