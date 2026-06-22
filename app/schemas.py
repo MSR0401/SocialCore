@@ -1,5 +1,6 @@
+# use pydantic to validate data for incoming/outgoing JSON data
 from typing import Optional, Literal
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, ConfigDict
 from datetime import datetime
 
 class UserBase(BaseModel):
@@ -14,8 +15,7 @@ class UserResponse(BaseModel):
     id: int
     created_at: datetime
 
-    class Config:
-        from_attributes=True
+    model_config = ConfigDict(from_attributes=True) 
 
 class PostBase(BaseModel):
     title: str
@@ -30,20 +30,19 @@ class PostResponse(PostBase):
     created_at: datetime
     owner_id: int
     owner: UserResponse
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
+
 
 class PostOut(BaseModel):
     Post: PostResponse
     votes: int
+    model_config = ConfigDict(from_attributes=True)
 
-    class Config:
-        from_attributes = True
 
-# not in use at the moment, using OAuth2PasswordBearer for now
-class UserLogin(BaseModel):
-    email: EmailStr
-    password: str
+# # not in use at the moment, using OAuth2PasswordBearer for now
+# class UserLogin(BaseModel):
+#     email: EmailStr
+#     password: str
 
 # schema for the token
 class Token(BaseModel):

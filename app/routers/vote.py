@@ -42,4 +42,4 @@ def vote(vote: schemas.Vote, db: Session = Depends(get_db), current_user = Depen
             db.commit()
             return {"message": "Voted successfully"}
 
-    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Vote does not exist")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Vote does not exist")
